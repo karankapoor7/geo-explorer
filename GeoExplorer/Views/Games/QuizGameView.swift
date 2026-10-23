@@ -173,7 +173,7 @@ struct QuizGameView: View {
             pipMessage = celebration(cheer)
             Speaker.shared.speak(pipMessage)
         } else {
-            withAnimation { ruledOut.insert(choice.id) }
+            withAnimation { _ = ruledOut.insert(choice.id) }
             withAnimation(.default) { shakeID = choice.id }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { shakeID = nil }
             pipMessage = Cheers.tryAgain.randomElement()!
@@ -193,7 +193,7 @@ struct QuizGameView: View {
     private func hint() {
         let wrong = question.choices.filter { $0.id != question.answerID && !ruledOut.contains($0.id) }
         guard let remove = wrong.randomElement() else { return }
-        withAnimation { ruledOut.insert(remove.id) }
+        withAnimation { _ = ruledOut.insert(remove.id) }
         // Using a hint means it no longer counts as a first-try answer.
         pipMessage = "Here's a hint! I took away one answer."
         Speaker.shared.speak(pipMessage)
