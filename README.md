@@ -2,7 +2,17 @@
 
 A world geography app for kids aged about 6 to 12, written in SwiftUI for iPhone and iPad (iOS 17 or later).
 
-## Open and run
+## Web version (Netlify)
+
+The `web` folder holds a browser version of the same app, with the same globe, countries, games, passport and Pip. It is plain HTML, CSS and JavaScript with no build step, and it works offline after the first visit. Kids can also add it to their home screen.
+
+To publish it on Netlify: **Add new site → Import an existing project → GitHub → geo-explorer**, then click **Deploy**. `netlify.toml` already tells Netlify to publish the `web` folder.
+
+To try it on your own computer, run `python3 -m http.server` inside `web` and open http://localhost:8000.
+
+Third-party files in `web/vendor` and `web/img`: [globe.gl](https://github.com/vasturiano/globe.gl) (MIT), the Twemoji country flag font from [country-flag-emoji-polyfill](https://github.com/talkjs/country-flag-emoji-polyfill) (MIT code, CC-BY 4.0 Twemoji graphics), and NASA Blue Marble earth imagery (public domain) from [three-globe](https://github.com/vasturiano/three-globe).
+
+## iOS app: open and run
 
 1. Open `GeoExplorer.xcodeproj` in Xcode 16 or later.
 2. Select the **GeoExplorer** target, open **Signing & Capabilities**, and choose your team. Change the bundle ID from `com.example.GeoExplorer` to one you own.

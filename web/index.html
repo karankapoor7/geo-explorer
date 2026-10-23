@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Geo Explorer</title>
+  <meta name="description" content="A world geography adventure for kids: spin the globe, collect passport stamps and play flag and capital games.">
+  <meta name="theme-color" content="#ffc857">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Geo Explorer">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="back" class="icon-button" type="button" aria-label="Back" hidden>‹</button>
+    <h1 id="title">Geo Explorer</h1>
+    <a class="grownups" href="#/parents" aria-label="Grown-ups area">🔒 Grown-ups</a>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript>Geo Explorer needs JavaScript turned on.</noscript>
+  <script src="vendor/globe.gl.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
