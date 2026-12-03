@@ -1,0 +1,946 @@
+{
+ "wonders": [
+  {
+   "countryID": "PE",
+   "emoji": "🏔️",
+   "name": "Machu Picchu",
+   "clue": "15th-century Inca citadel high in the Andes",
+   "fact": "Machu Picchu was never found by the Spanish conquistadors and was little known abroad until 1911."
+  },
+  {
+   "countryID": "IN",
+   "emoji": "🕌",
+   "name": "Taj Mahal",
+   "clue": "White marble mausoleum on the Yamuna river",
+   "fact": "Shah Jahan built the Taj Mahal for his wife Mumtaz Mahal. It took about 20,000 workers over 20 years."
+  },
+  {
+   "countryID": "JO",
+   "emoji": "🏜️",
+   "name": "Petra",
+   "clue": "Rose-red city carved into sandstone cliffs",
+   "fact": "Petra's Treasury was carved straight down from the top of the cliff face."
+  },
+  {
+   "countryID": "CN",
+   "emoji": "🧱",
+   "name": "Great Wall",
+   "clue": "Fortifications running thousands of kilometres",
+   "fact": "Counting all its branches, the Great Wall is about 21,000 km long. It is not visible from the Moon with the naked eye."
+  },
+  {
+   "countryID": "IT",
+   "emoji": "🏛️",
+   "name": "Colosseum",
+   "clue": "Ancient amphitheatre that held 50,000 spectators",
+   "fact": "The Colosseum could be flooded for mock sea battles in its early years."
+  },
+  {
+   "countryID": "BR",
+   "emoji": "⛰️",
+   "name": "Christ the Redeemer",
+   "clue": "Art Deco statue above a famous bay",
+   "fact": "Christ the Redeemer is struck by lightning several times a year."
+  },
+  {
+   "countryID": "MX",
+   "emoji": "🛕",
+   "name": "Chichén Itzá",
+   "clue": "Maya step pyramid of El Castillo",
+   "fact": "At the equinoxes, shadows on El Castillo's steps look like a serpent sliding down the pyramid."
+  },
+  {
+   "countryID": "EG",
+   "emoji": "🔺",
+   "name": "Pyramids of Giza",
+   "clue": "The only ancient wonder still standing",
+   "fact": "Woolly mammoths were still alive on a remote Arctic island when the Great Pyramid was built, around 2560 BC."
+  },
+  {
+   "countryID": "KH",
+   "emoji": "🛕",
+   "name": "Angkor Wat",
+   "clue": "The largest religious monument in the world",
+   "fact": "Angkor Wat was built as a Hindu temple and gradually became Buddhist."
+  },
+  {
+   "countryID": "GB",
+   "emoji": "🪨",
+   "name": "Stonehenge",
+   "clue": "Prehistoric ring of standing stones",
+   "fact": "Some of Stonehenge's bluestones were brought about 240 km from Wales."
+  },
+  {
+   "countryID": "FR",
+   "emoji": "🗼",
+   "name": "Eiffel Tower",
+   "clue": "Wrought-iron tower built for the 1889 World's Fair",
+   "fact": "The Eiffel Tower grows by up to 15 cm in summer as the iron expands."
+  },
+  {
+   "countryID": "ES",
+   "emoji": "⛪",
+   "name": "Sagrada Família",
+   "clue": "Gaudí's basilica, still being built after more than a century",
+   "fact": "Gaudí worked on the Sagrada Família for over 40 years and is buried in its crypt."
+  },
+  {
+   "countryID": "GR",
+   "emoji": "🏛️",
+   "name": "Acropolis",
+   "clue": "Hilltop citadel crowned by the Parthenon",
+   "fact": "The Parthenon has almost no straight lines; its columns bulge slightly to look straight from afar."
+  },
+  {
+   "countryID": "DE",
+   "emoji": "🏰",
+   "name": "Neuschwanstein Castle",
+   "clue": "Fairy-tale castle of 'Mad' King Ludwig II",
+   "fact": "Neuschwanstein was built in the 1800s with modern features like central heating and running water."
+  },
+  {
+   "countryID": "CL",
+   "emoji": "🗿",
+   "name": "Moai of Rapa Nui",
+   "clue": "Giant stone heads on a remote Pacific island",
+   "fact": "There are almost 1,000 moai on Rapa Nui (Easter Island), and many have bodies buried underground."
+  },
+  {
+   "countryID": "AU",
+   "emoji": "🎭",
+   "name": "Sydney Opera House",
+   "clue": "Sail-shaped roofs on a harbour point",
+   "fact": "The Opera House's roof is covered by more than a million tiles."
+  },
+  {
+   "countryID": "AE",
+   "emoji": "🏙️",
+   "name": "Burj Khalifa",
+   "clue": "The tallest building in the world",
+   "fact": "From the top of the Burj Khalifa you can watch the sunset twice: once from the ground, then again after a fast elevator ride."
+  },
+  {
+   "countryID": "JP",
+   "emoji": "🗻",
+   "name": "Mount Fuji",
+   "clue": "Snow-capped volcano and a national symbol",
+   "fact": "Mount Fuji last erupted in 1707."
+  },
+  {
+   "countryID": "TR",
+   "emoji": "🕌",
+   "name": "Hagia Sophia",
+   "clue": "Domed church turned mosque, built in 537",
+   "fact": "Hagia Sophia was the largest cathedral in the world for nearly a thousand years."
+  },
+  {
+   "countryID": "RU",
+   "emoji": "⛪",
+   "name": "St. Basil's Cathedral",
+   "clue": "Onion domes on Red Square",
+   "fact": "St. Basil's is made up of ten separate churches under one roof."
+  },
+  {
+   "countryID": "US",
+   "emoji": "🗽",
+   "name": "Statue of Liberty",
+   "clue": "Copper statue gifted by France in 1886",
+   "fact": "The Statue of Liberty turned green as its copper skin oxidised over about 30 years."
+  },
+  {
+   "countryID": "US",
+   "emoji": "🏜️",
+   "name": "Grand Canyon",
+   "clue": "Canyon carved by the Colorado River",
+   "fact": "The rocks at the bottom of the Grand Canyon are almost 2 billion years old."
+  },
+  {
+   "countryID": "CA",
+   "emoji": "🗼",
+   "name": "CN Tower",
+   "clue": "553-metre tower on Lake Ontario",
+   "fact": "The CN Tower was the world's tallest free-standing structure for 32 years."
+  },
+  {
+   "countryID": "ZA",
+   "emoji": "⛰️",
+   "name": "Table Mountain",
+   "clue": "Flat-topped mountain above a cape city",
+   "fact": "Table Mountain is often covered by a cloud locals call the 'tablecloth'."
+  },
+  {
+   "countryID": "TZ",
+   "emoji": "🏔️",
+   "name": "Kilimanjaro",
+   "clue": "Africa's highest peak",
+   "fact": "Kilimanjaro is made of three volcanic cones: Kibo, Mawenzi and Shira."
+  },
+  {
+   "countryID": "AU",
+   "emoji": "🪨",
+   "name": "Uluru",
+   "clue": "Sacred sandstone monolith in the red centre",
+   "fact": "Uluru changes colour through the day, glowing red at sunrise and sunset."
+  },
+  {
+   "countryID": "VN",
+   "emoji": "⛵",
+   "name": "Ha Long Bay",
+   "clue": "Thousands of limestone islands in emerald water",
+   "fact": "Ha Long means 'descending dragon'; legend says dragons created its islands."
+  },
+  {
+   "countryID": "ID",
+   "emoji": "🛕",
+   "name": "Borobudur",
+   "clue": "The world's largest Buddhist temple",
+   "fact": "Borobudur was hidden under volcanic ash and jungle for centuries."
+  },
+  {
+   "countryID": "MY",
+   "emoji": "🏢",
+   "name": "Petronas Towers",
+   "clue": "Twin skyscrapers linked by a sky bridge",
+   "fact": "The Petronas Towers were the tallest buildings in the world from 1998 to 2004."
+  },
+  {
+   "countryID": "MM",
+   "emoji": "🛕",
+   "name": "Bagan",
+   "clue": "Plain dotted with over 2,000 ancient temples",
+   "fact": "Bagan once had more than 10,000 temples, built between the 11th and 13th centuries."
+  },
+  {
+   "countryID": "ES",
+   "emoji": "🏰",
+   "name": "Alhambra",
+   "clue": "Moorish palace-fortress in Granada",
+   "fact": "The Alhambra's name comes from Arabic for 'the red one', after its reddish walls."
+  },
+  {
+   "countryID": "FR",
+   "emoji": "🏰",
+   "name": "Mont-Saint-Michel",
+   "clue": "Abbey on a tidal island",
+   "fact": "The tides around Mont-Saint-Michel are among the strongest in Europe, up to 14 metres."
+  },
+  {
+   "countryID": "TR",
+   "emoji": "🎈",
+   "name": "Cappadocia",
+   "clue": "Fairy chimneys and hot-air balloons",
+   "fact": "Cappadocia has entire underground cities, some deep enough to shelter thousands of people."
+  },
+  {
+   "countryID": "ZW",
+   "emoji": "🧱",
+   "name": "Great Zimbabwe",
+   "clue": "Medieval stone city built without mortar",
+   "fact": "Great Zimbabwe's walls, some 11 metres high, were built without any mortar."
+  },
+  {
+   "countryID": "ET",
+   "emoji": "⛪",
+   "name": "Lalibela",
+   "clue": "Churches carved downward into solid rock",
+   "fact": "Lalibela's 11 churches were carved from single blocks of rock in the 12th and 13th centuries."
+  },
+  {
+   "countryID": "BO",
+   "emoji": "🪞",
+   "name": "Salar de Uyuni",
+   "clue": "Salt flat that turns into a giant mirror",
+   "fact": "Salar de Uyuni holds a large share of the world's known lithium."
+  },
+  {
+   "countryID": "EC",
+   "emoji": "🐢",
+   "name": "Galápagos Islands",
+   "clue": "Islands that inspired Darwin",
+   "fact": "Galápagos giant tortoises can live for well over 100 years."
+  },
+  {
+   "countryID": "GT",
+   "emoji": "🛕",
+   "name": "Tikal",
+   "clue": "Maya city of temples rising above the jungle",
+   "fact": "Tikal's Temple IV is one of the tallest pre-Columbian structures in the Americas."
+  },
+  {
+   "countryID": "HR",
+   "emoji": "💧",
+   "name": "Plitvice Lakes",
+   "clue": "Sixteen terraced lakes joined by waterfalls",
+   "fact": "Plitvice's lakes change colour from azure to green depending on minerals and sunlight."
+  },
+  {
+   "countryID": "NO",
+   "emoji": "🛳️",
+   "name": "Geirangerfjord",
+   "clue": "Fjord with the Seven Sisters waterfall",
+   "fact": "Geirangerfjord is about 15 km long and surrounded by peaks over 1,400 metres."
+  },
+  {
+   "countryID": "IT",
+   "emoji": "🗼",
+   "name": "Leaning Tower of Pisa",
+   "clue": "Bell tower that started tilting during construction",
+   "fact": "Engineers reduced the Tower of Pisa's lean by about 45 cm between 1990 and 2001."
+  },
+  {
+   "countryID": "LK",
+   "emoji": "🪨",
+   "name": "Sigiriya",
+   "clue": "Lion Rock fortress on a 180-metre column",
+   "fact": "Sigiriya's entrance was once a giant stone lion; only its paws remain."
+  },
+  {
+   "countryID": "CN",
+   "emoji": "🏯",
+   "name": "Potala Palace",
+   "clue": "Former home of the Dalai Lama in Lhasa",
+   "fact": "The Potala Palace sits at about 3,700 metres and has over 1,000 rooms."
+  },
+  {
+   "countryID": "SG",
+   "emoji": "🏨",
+   "name": "Marina Bay Sands",
+   "clue": "Three towers topped by a ship-shaped sky park",
+   "fact": "The SkyPark on Marina Bay Sands is longer than the Eiffel Tower is tall."
+  },
+  {
+   "countryID": "IN",
+   "emoji": "🛕",
+   "name": "Golden Temple",
+   "clue": "Gilded Sikh shrine in a sacred pool",
+   "fact": "The Golden Temple's kitchen serves free meals to around 100,000 people a day."
+  },
+  {
+   "countryID": "RO",
+   "emoji": "🏰",
+   "name": "Bran Castle",
+   "clue": "Hilltop castle linked to the Dracula legend",
+   "fact": "Bran Castle is marketed as Dracula's castle, though Vlad the Impaler may never have lived there."
+  },
+  {
+   "countryID": "CZ",
+   "emoji": "🌉",
+   "name": "Charles Bridge",
+   "clue": "Gothic bridge lined with 30 statues",
+   "fact": "Legend says egg yolks were mixed into the mortar of Prague's Charles Bridge."
+  },
+  {
+   "countryID": "BE",
+   "emoji": "⚛️",
+   "name": "Atomium",
+   "clue": "Giant model of an iron crystal",
+   "fact": "The Atomium was built for the 1958 World's Fair and was meant to stand for only six months."
+  },
+  {
+   "countryID": "NL",
+   "emoji": "🌬️",
+   "name": "Kinderdijk",
+   "clue": "Nineteen 18th-century windmills in a row",
+   "fact": "Kinderdijk's windmills were built to pump water out of the low-lying polders."
+  },
+  {
+   "countryID": "IE",
+   "emoji": "🌊",
+   "name": "Cliffs of Moher",
+   "clue": "Sea cliffs rising 214 metres over the Atlantic",
+   "fact": "On a clear day you can see the Aran Islands from the Cliffs of Moher."
+  },
+  {
+   "countryID": "AR",
+   "emoji": "🧊",
+   "name": "Perito Moreno Glacier",
+   "clue": "Advancing glacier in Patagonia",
+   "fact": "Perito Moreno is one of the few Patagonian glaciers that is not retreating."
+  },
+  {
+   "countryID": "IR",
+   "emoji": "🏛️",
+   "name": "Persepolis",
+   "clue": "Ceremonial capital of the Achaemenid Empire",
+   "fact": "Persepolis was burned by Alexander the Great's army in 330 BC."
+  },
+  {
+   "countryID": "UZ",
+   "emoji": "🕌",
+   "name": "Registan",
+   "clue": "Three tiled madrasas in Samarkand",
+   "fact": "Samarkand was a key stop on the Silk Road for centuries."
+  },
+  {
+   "countryID": "GR",
+   "emoji": "⛪",
+   "name": "Meteora",
+   "clue": "Monasteries on top of rock pillars",
+   "fact": "Until the 1920s, visitors reached Meteora's monasteries in nets hauled up by rope."
+  },
+  {
+   "countryID": "MA",
+   "emoji": "💙",
+   "name": "Chefchaouen",
+   "clue": "Mountain town painted in shades of blue",
+   "fact": "Chefchaouen's walls are repainted blue every year."
+  },
+  {
+   "countryID": "MG",
+   "emoji": "🌳",
+   "name": "Avenue of the Baobabs",
+   "clue": "Row of giant trees along a dirt road",
+   "fact": "Some of the baobabs on this avenue are thought to be over 800 years old."
+  },
+  {
+   "countryID": "NA",
+   "emoji": "🏜️",
+   "name": "Sossusvlei",
+   "clue": "Towering red dunes and a dead clay pan",
+   "fact": "The camel thorn trees of Deadvlei died centuries ago, but the dry air has stopped them from rotting."
+  },
+  {
+   "countryID": "KR",
+   "emoji": "🏯",
+   "name": "Gyeongbokgung",
+   "clue": "Main royal palace of the Joseon dynasty",
+   "fact": "Gyeongbokgung was built in 1395 and has been rebuilt after fires and wars."
+  },
+  {
+   "countryID": "IS",
+   "emoji": "♨️",
+   "name": "Strokkur",
+   "clue": "Geyser that erupts every few minutes",
+   "fact": "The word 'geyser' comes from Geysir, a hot spring in Iceland."
+  }
+ ],
+ "foods": [
+  {
+   "countryID": "TH",
+   "emoji": "🍜",
+   "name": "Pad Thai",
+   "clue": "Stir-fried rice noodles with tamarind and peanuts",
+   "fact": "Pad Thai was promoted as a national dish in the 1930s and 40s."
+  },
+  {
+   "countryID": "JP",
+   "emoji": "🍣",
+   "name": "Sushi",
+   "clue": "Vinegared rice with raw fish",
+   "fact": "Sushi began as a way of preserving fish in fermented rice."
+  },
+  {
+   "countryID": "ES",
+   "emoji": "🥘",
+   "name": "Paella",
+   "clue": "Saffron rice from Valencia",
+   "fact": "The crispy rice at the bottom of a paella pan is called socarrat."
+  },
+  {
+   "countryID": "PL",
+   "emoji": "🥟",
+   "name": "Pierogi",
+   "clue": "Filled dumplings, boiled then fried",
+   "fact": "Pierogi are so loved in Poland that Kraków holds a pierogi festival every summer."
+  },
+  {
+   "countryID": "CA",
+   "emoji": "🍟",
+   "name": "Poutine",
+   "clue": "Fries with cheese curds and gravy",
+   "fact": "Poutine comes from rural Quebec in the 1950s."
+  },
+  {
+   "countryID": "BR",
+   "emoji": "🍲",
+   "name": "Feijoada",
+   "clue": "Black bean and pork stew",
+   "fact": "Feijoada is traditionally served with orange slices, rice and farofa."
+  },
+  {
+   "countryID": "PE",
+   "emoji": "🐟",
+   "name": "Ceviche",
+   "clue": "Raw fish cured in lime juice",
+   "fact": "The leftover citrus marinade of ceviche is called leche de tigre, tiger's milk."
+  },
+  {
+   "countryID": "HU",
+   "emoji": "🍲",
+   "name": "Goulash",
+   "clue": "Paprika-spiced beef soup",
+   "fact": "Goulash comes from gulyás, the Hungarian word for cattle herders."
+  },
+  {
+   "countryID": "GR",
+   "emoji": "🍆",
+   "name": "Moussaka",
+   "clue": "Layers of aubergine, meat and béchamel",
+   "fact": "The modern Greek moussaka with béchamel was shaped by chef Nikolaos Tselementes in the 1920s."
+  },
+  {
+   "countryID": "KR",
+   "emoji": "🥬",
+   "name": "Kimchi",
+   "clue": "Fermented spicy cabbage",
+   "fact": "Many Korean homes have a separate fridge just for kimchi."
+  },
+  {
+   "countryID": "VN",
+   "emoji": "🍜",
+   "name": "Phở",
+   "clue": "Beef noodle soup with herbs",
+   "fact": "Phở originated in northern Vietnam in the early 20th century."
+  },
+  {
+   "countryID": "GB",
+   "emoji": "🐑",
+   "name": "Haggis",
+   "clue": "Sheep's offal with oats, cooked in a casing",
+   "fact": "Haggis is eaten on Burns Night, 25 January, with neeps and tatties."
+  },
+  {
+   "countryID": "MA",
+   "emoji": "🍲",
+   "name": "Tagine",
+   "clue": "Slow-cooked stew in a cone-lidded clay pot",
+   "fact": "The tagine's cone shape sends steam back down to keep the food moist."
+  },
+  {
+   "countryID": "ET",
+   "emoji": "🫓",
+   "name": "Injera with wat",
+   "clue": "Spongy sourdough flatbread made from teff",
+   "fact": "Injera works as plate and cutlery; you tear it to scoop up stews."
+  },
+  {
+   "countryID": "ZA",
+   "emoji": "🍛",
+   "name": "Bobotie",
+   "clue": "Spiced minced meat baked with an egg topping",
+   "fact": "Bobotie came to South Africa with Cape Malay cooks in the 1600s."
+  },
+  {
+   "countryID": "UA",
+   "emoji": "🥣",
+   "name": "Borscht",
+   "clue": "Beetroot soup with sour cream",
+   "fact": "UNESCO listed Ukrainian borscht cooking as cultural heritage in 2022."
+  },
+  {
+   "countryID": "CH",
+   "emoji": "🫕",
+   "name": "Fondue",
+   "clue": "Melted cheese shared from a pot",
+   "fact": "Fondue was promoted as a Swiss national dish by the cheese union in the 1930s."
+  },
+  {
+   "countryID": "DK",
+   "emoji": "🥪",
+   "name": "Smørrebrød",
+   "clue": "Open sandwich on rye bread",
+   "fact": "Smørrebrød means 'butter and bread'."
+  },
+  {
+   "countryID": "AT",
+   "emoji": "🥩",
+   "name": "Wiener Schnitzel",
+   "clue": "Breaded veal cutlet",
+   "fact": "By Austrian law, a dish called Wiener Schnitzel must be made from veal."
+  },
+  {
+   "countryID": "IT",
+   "emoji": "🍕",
+   "name": "Pizza Margherita",
+   "clue": "Tomato, mozzarella and basil from Naples",
+   "fact": "Its colours match the Italian flag; it is named after Queen Margherita."
+  },
+  {
+   "countryID": "FR",
+   "emoji": "🥘",
+   "name": "Coq au vin",
+   "clue": "Chicken braised in red wine",
+   "fact": "Coq au vin was originally a way to cook tough old roosters."
+  },
+  {
+   "countryID": "MX",
+   "emoji": "🌮",
+   "name": "Tacos al pastor",
+   "clue": "Spit-roasted pork with pineapple",
+   "fact": "Tacos al pastor were inspired by shawarma brought by Lebanese immigrants."
+  },
+  {
+   "countryID": "AR",
+   "emoji": "🥩",
+   "name": "Asado",
+   "clue": "Grilled meats over wood embers",
+   "fact": "The person who cooks an asado is called the asador."
+  },
+  {
+   "countryID": "JM",
+   "emoji": "🍗",
+   "name": "Jerk chicken",
+   "clue": "Chicken with allspice and Scotch bonnet",
+   "fact": "Jerk seasoning traditionally uses pimento (allspice) wood for smoking."
+  },
+  {
+   "countryID": "ID",
+   "emoji": "🍛",
+   "name": "Rendang",
+   "clue": "Slow-cooked spicy dry beef curry",
+   "fact": "Rendang comes from the Minangkabau people of West Sumatra."
+  },
+  {
+   "countryID": "MY",
+   "emoji": "🍚",
+   "name": "Nasi lemak",
+   "clue": "Coconut rice with sambal and anchovies",
+   "fact": "Nasi lemak means 'rich rice', from the coconut milk."
+  },
+  {
+   "countryID": "PH",
+   "emoji": "🍲",
+   "name": "Adobo",
+   "clue": "Meat stewed in vinegar, soy sauce and garlic",
+   "fact": "Adobo's vinegar braise helped keep food fresh in the tropical heat."
+  },
+  {
+   "countryID": "CN",
+   "emoji": "🦆",
+   "name": "Peking duck",
+   "clue": "Crispy roast duck with pancakes",
+   "fact": "Peking duck has been prepared in Beijing since imperial times."
+  },
+  {
+   "countryID": "GE",
+   "emoji": "🧀",
+   "name": "Khachapuri",
+   "clue": "Boat-shaped cheese bread with an egg",
+   "fact": "Khachapuri is so important in Georgia that there is an index tracking its price."
+  },
+  {
+   "countryID": "UZ",
+   "emoji": "🍚",
+   "name": "Plov",
+   "clue": "Rice with lamb, carrots and cumin",
+   "fact": "UNESCO lists plov culture and tradition as intangible heritage."
+  },
+  {
+   "countryID": "JO",
+   "emoji": "🍖",
+   "name": "Mansaf",
+   "clue": "Lamb in fermented dried yoghurt sauce",
+   "fact": "Mansaf is traditionally eaten from a shared platter with the right hand."
+  },
+  {
+   "countryID": "EG",
+   "emoji": "🍝",
+   "name": "Koshari",
+   "clue": "Rice, lentils and pasta with spicy tomato",
+   "fact": "Koshari is a classic Cairo street food."
+  },
+  {
+   "countryID": "BE",
+   "emoji": "🦪",
+   "name": "Moules-frites",
+   "clue": "Mussels with fries",
+   "fact": "Belgians claim fries as their own invention, not France's."
+  },
+  {
+   "countryID": "NL",
+   "emoji": "🧇",
+   "name": "Stroopwafel",
+   "clue": "Thin waffle cookies with caramel syrup",
+   "fact": "Stroopwafels were first made in Gouda, the cheese town."
+  },
+  {
+   "countryID": "PT",
+   "emoji": "🥧",
+   "name": "Pastel de nata",
+   "clue": "Custard tart with blistered top",
+   "fact": "Pastéis de nata were first made by monks in Belém, Lisbon."
+  },
+  {
+   "countryID": "SE",
+   "emoji": "🧆",
+   "name": "Köttbullar",
+   "clue": "Meatballs with lingonberry jam",
+   "fact": "Sweden's government once said its famous meatballs were inspired by a Turkish recipe."
+  },
+  {
+   "countryID": "IE",
+   "emoji": "🍲",
+   "name": "Irish stew",
+   "clue": "Lamb, potatoes, onions and parsley",
+   "fact": "Traditional Irish stew uses mutton or lamb, never beef."
+  },
+  {
+   "countryID": "NP",
+   "emoji": "🥟",
+   "name": "Momo",
+   "clue": "Steamed Himalayan dumplings",
+   "fact": "Momos are served with a spicy tomato and sesame achar."
+  },
+  {
+   "countryID": "KH",
+   "emoji": "🍛",
+   "name": "Fish amok",
+   "clue": "Steamed fish curry in banana leaves",
+   "fact": "Amok is steamed until it sets like a soft mousse."
+  },
+  {
+   "countryID": "MM",
+   "emoji": "🍜",
+   "name": "Mohinga",
+   "clue": "Fish and rice noodle soup eaten for breakfast",
+   "fact": "Mohinga is often called Myanmar's national dish."
+  },
+  {
+   "countryID": "AU",
+   "emoji": "🍰",
+   "name": "Lamington",
+   "clue": "Sponge cake in chocolate and coconut",
+   "fact": "Lamingtons are thought to be named after Lord Lamington, a governor of Queensland."
+  },
+  {
+   "countryID": "IN",
+   "emoji": "🍛",
+   "name": "Butter chicken",
+   "clue": "Tandoori chicken in creamy tomato sauce",
+   "fact": "Butter chicken was created at Moti Mahal restaurant in Delhi."
+  },
+  {
+   "countryID": "TR",
+   "emoji": "🥙",
+   "name": "İskender kebab",
+   "clue": "Döner on pide with tomato sauce and yoghurt",
+   "fact": "İskender kebab is named after İskender Efendi of Bursa, who created it in the 1800s."
+  },
+  {
+   "countryID": "RU",
+   "emoji": "🥟",
+   "name": "Pelmeni",
+   "clue": "Small meat dumplings from Siberia",
+   "fact": "Siberians used to freeze huge batches of pelmeni outdoors in winter."
+  },
+  {
+   "countryID": "CZ",
+   "emoji": "🍖",
+   "name": "Svíčková",
+   "clue": "Beef sirloin in cream sauce with dumplings",
+   "fact": "Svíčková is served with bread dumplings, cranberries and whipped cream."
+  }
+ ],
+ "cities": [
+  {
+   "countryID": "AE",
+   "emoji": "🏙️",
+   "name": "Dubai",
+   "clue": "Burj Khalifa and a sail-shaped hotel on its own island",
+   "fact": "Dubai's Palm Jumeirah is an artificial island you can see from space."
+  },
+  {
+   "countryID": "FR",
+   "emoji": "🗼",
+   "name": "Paris",
+   "clue": "An iron tower over the Seine and the Champs-Élysées",
+   "fact": "Paris was laid out with wide boulevards by Baron Haussmann in the 1800s."
+  },
+  {
+   "countryID": "US",
+   "emoji": "🌆",
+   "name": "New York",
+   "clue": "Empire State Building over a grid of avenues",
+   "fact": "More than 800 languages are spoken in New York, maybe more than anywhere else."
+  },
+  {
+   "countryID": "GB",
+   "emoji": "🎡",
+   "name": "London",
+   "clue": "A giant wheel, the Shard and Big Ben on the Thames",
+   "fact": "Big Ben is the name of the bell, not the tower."
+  },
+  {
+   "countryID": "JP",
+   "emoji": "🗼",
+   "name": "Tokyo",
+   "clue": "A red-and-white tower and the 634 m Skytree",
+   "fact": "Greater Tokyo is the most populous metro area in the world, with about 37 million people."
+  },
+  {
+   "countryID": "CN",
+   "emoji": "🌃",
+   "name": "Shanghai",
+   "clue": "Oriental Pearl Tower facing the Bund",
+   "fact": "Shanghai Tower, at 632 m, is the tallest building in China."
+  },
+  {
+   "countryID": "SG",
+   "emoji": "🌳",
+   "name": "Singapore",
+   "clue": "Supertrees and a three-tower hotel with a rooftop pool",
+   "fact": "Singapore's Supertrees collect rainwater and generate solar power."
+  },
+  {
+   "countryID": "AU",
+   "emoji": "🌉",
+   "name": "Sydney",
+   "clue": "A harbour bridge next to sail-shaped roofs",
+   "fact": "The Sydney Harbour Bridge is nicknamed 'the Coathanger'."
+  },
+  {
+   "countryID": "MY",
+   "emoji": "🏢",
+   "name": "Kuala Lumpur",
+   "clue": "Twin towers linked by a sky bridge",
+   "fact": "Kuala Lumpur means 'muddy confluence', where two rivers meet."
+  },
+  {
+   "countryID": "TW",
+   "emoji": "🎋",
+   "name": "Taipei",
+   "clue": "A bamboo-shaped tower with a giant tuned damper ball",
+   "fact": "Taipei 101's damper ball weighs 660 tonnes and steadies the tower in typhoons."
+  },
+  {
+   "countryID": "CA",
+   "emoji": "🏙️",
+   "name": "Toronto",
+   "clue": "A 553 m concrete tower on a great lake",
+   "fact": "Toronto is one of the most multicultural cities in the world; about half its people were born abroad."
+  },
+  {
+   "countryID": "BR",
+   "emoji": "🏖️",
+   "name": "Rio de Janeiro",
+   "clue": "Sugarloaf Mountain and a statue on Corcovado",
+   "fact": "Rio means 'river' because explorers mistook its bay for a river mouth."
+  },
+  {
+   "countryID": "RU",
+   "emoji": "⛪",
+   "name": "Moscow",
+   "clue": "Onion domes on Red Square and a red-walled fortress",
+   "fact": "Moscow's metro stations are famous for their chandeliers and mosaics."
+  },
+  {
+   "countryID": "TR",
+   "emoji": "🕌",
+   "name": "Istanbul",
+   "clue": "Minarets on both sides of the Bosphorus",
+   "fact": "Istanbul has been the capital of the Roman, Byzantine and Ottoman empires."
+  },
+  {
+   "countryID": "ES",
+   "emoji": "⛪",
+   "name": "Barcelona",
+   "clue": "Gaudí spires and a bullet-shaped tower",
+   "fact": "Barcelona's Eixample district has octagonal blocks to let in light and air."
+  },
+  {
+   "countryID": "IT",
+   "emoji": "🏛️",
+   "name": "Rome",
+   "clue": "An ancient amphitheatre and the dome of St. Peter's",
+   "fact": "Rome has a whole country inside it: Vatican City."
+  },
+  {
+   "countryID": "DE",
+   "emoji": "📡",
+   "name": "Berlin",
+   "clue": "A TV tower with a silver ball and the Brandenburg Gate",
+   "fact": "Berlin has more bridges than Venice, about 1,700."
+  },
+  {
+   "countryID": "CZ",
+   "emoji": "🏰",
+   "name": "Prague",
+   "clue": "A hilltop castle and an astronomical clock",
+   "fact": "Prague's astronomical clock has been running since 1410."
+  },
+  {
+   "countryID": "HU",
+   "emoji": "🏛️",
+   "name": "Budapest",
+   "clue": "A Gothic parliament on the Danube",
+   "fact": "Budapest was formed in 1873 by joining Buda, Óbuda and Pest."
+  },
+  {
+   "countryID": "KR",
+   "emoji": "🗼",
+   "name": "Seoul",
+   "clue": "A tower on Namsan mountain over the Han River",
+   "fact": "About half of South Korea's population lives in the Seoul metro area."
+  },
+  {
+   "countryID": "HK",
+   "emoji": "🌃",
+   "name": "Hong Kong",
+   "clue": "Victoria Harbour lined with skyscrapers and a peak tram",
+   "fact": "Hong Kong has more skyscrapers than any other city."
+  },
+  {
+   "countryID": "US",
+   "emoji": "🌁",
+   "name": "San Francisco",
+   "clue": "A red suspension bridge in the fog",
+   "fact": "The Golden Gate Bridge's colour is called International Orange."
+  },
+  {
+   "countryID": "US",
+   "emoji": "🌬️",
+   "name": "Chicago",
+   "clue": "Willis Tower and a mirrored 'Bean' on a lake",
+   "fact": "Chicago was the birthplace of the skyscraper, in 1885."
+  },
+  {
+   "countryID": "QA",
+   "emoji": "🏙️",
+   "name": "Doha",
+   "clue": "Curving towers on the Corniche and a museum like a desert rose",
+   "fact": "Doha's National Museum is inspired by the desert rose crystal."
+  },
+  {
+   "countryID": "SA",
+   "emoji": "🏙️",
+   "name": "Riyadh",
+   "clue": "A tower with a bottle-opener-shaped hole at the top",
+   "fact": "Riyadh's Kingdom Centre has a 300-metre sky bridge across its opening."
+  },
+  {
+   "countryID": "TH",
+   "emoji": "🛕",
+   "name": "Bangkok",
+   "clue": "Golden temples and tall towers on the Chao Phraya",
+   "fact": "Bangkok's full ceremonial name is one of the longest place names in the world."
+  },
+  {
+   "countryID": "IN",
+   "emoji": "🌊",
+   "name": "Mumbai",
+   "clue": "Gateway of India facing the Arabian Sea",
+   "fact": "Mumbai is home to Bollywood, one of the world's biggest film industries."
+  },
+  {
+   "countryID": "ZA",
+   "emoji": "⛰️",
+   "name": "Cape Town",
+   "clue": "A flat-topped mountain above the city bowl",
+   "fact": "Table Mountain above Cape Town is one of the New7Wonders of Nature."
+  },
+  {
+   "countryID": "AR",
+   "emoji": "🏛️",
+   "name": "Buenos Aires",
+   "clue": "An obelisk on one of the widest avenues on Earth",
+   "fact": "Avenida 9 de Julio in Buenos Aires has up to 14 lanes of traffic."
+  },
+  {
+   "countryID": "NL",
+   "emoji": "🚲",
+   "name": "Amsterdam",
+   "clue": "Narrow gabled canal houses",
+   "fact": "Amsterdam has more bicycles than people."
+  }
+ ]
+}
