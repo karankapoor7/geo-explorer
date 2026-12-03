@@ -2,7 +2,7 @@ import React from 'react';
 import { Share, StyleSheet, Text, View } from 'react-native';
 import { DailyResult, ProgressStore } from '../engine/progress';
 import { GameSession } from '../engine/session';
-import { DAILY_COUNT, categoryInfo, colors, modeEmoji } from '../theme';
+import { DAILY_COUNT, categoryInfo, colors, modeEmoji, modeTitle } from '../theme';
 import { Glass, Press, styles } from './ui';
 
 /** The last card of a finished round: score, bests, and (for the daily) a shareable result. */
@@ -11,7 +11,8 @@ export function SummaryCard({ session, progress, width, height, onPlayAgain, onD
 }) {
   const daily = session.mode.kind === 'daily';
   const headline = daily ? 'Daily done!' : session.mode.kind === 'blitz' ? "Time's up!"
-    : session.mode.kind === 'survival' ? 'Out of lives' : 'Round over';
+    : session.mode.kind === 'survival' ? 'Out of lives'
+    : session.runTotal > 0 ? `${modeTitle(session.mode)} done!` : 'Round over';
   const best = progress.best(session.mode);
   const result = daily ? progress.todaysResult : undefined;
 
@@ -19,7 +20,8 @@ export function SummaryCard({ session, progress, width, height, onPlayAgain, onD
     <View style={{ width, height, padding: 24, justifyContent: 'center', gap: 18, alignItems: 'center' }}>
       <View style={s.icon}><Text style={{ fontSize: 42 }}>{modeEmoji(session.mode)}</Text></View>
       <Text style={s.headline}>{headline}</Text>
-      <Text style={s.score}>{daily ? `${session.score}/${DAILY_COUNT}` : session.score}</Text>
+      <Text style={s.score}>{daily ? `${session.score}/${DAILY_COUNT}`
+        : session.runTotal > 0 ? `${session.score}/${session.runTotal}` : session.score}</Text>
 
       {session.isNewBest
         ? <View style={s.best}><Text style={styles.headline}>🏆 New personal best</Text></View>

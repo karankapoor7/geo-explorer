@@ -1,8 +1,8 @@
 import { useEffect, useReducer, useRef } from 'react';
-import { BLITZ_SECONDS, Category, DAILY_PLAN, GameMode, SURVIVAL_LIVES } from '../theme';
+import { BLITZ_SECONDS, Category, DAILY_PLAN, GameMode, SURVIVAL_LIVES, isContinentRun } from '../theme';
 import { ProgressStore, today } from './progress';
-import { Question, categoriesFor, makeQuestion, newID } from './questions';
-import { Rng, pickOne, randInt, randomSeed, seeded } from './random';
+import { Question, allOutlinePool, categoriesFor, continentPool, makeQuestion, microPool, newID, outlineFrom } from './questions';
+import { Rng, pickOne, randInt, randomSeed, seeded, shuffled } from './random';
 
 export type FeedItem = { id: string; question?: Question }; // no question = summary card
 
@@ -23,6 +23,9 @@ export class GameSession {
   private recent: string[] = [];
   private weakQueue: string[] = [];
   private timer: ReturnType<typeof setTimeout> | null = null;
+  /** Continent runs: countries still to ask, and how many there are in total. */
+  private runQueue: string[] = [];
+  runTotal = 0;
   onChange: () => void = () => {};
 
   constructor(readonly mode: GameMode, private progress: ProgressStore) {
@@ -30,6 +33,10 @@ export class GameSession {
     if (mode.kind === 'daily') {
       for (const c of DAILY_PLAN) this.append(makeQuestion(c, this.rng));
     } else {
+      if (mode.kind === 'outlines' && isContinentRun(mode)) {
+        this.runQueue = shuffled(this.rng, continentPool(mode.scope).map((c) => c.id));
+        this.runTotal = this.runQueue.length;
+      }
       this.weakQueue = progress.weakCountries();
       for (let i = 0; i < 5; i++) this.appendNext();
     }
@@ -68,6 +75,7 @@ export class GameSession {
         if (this.lives <= 0) this.finish();
       }
     }
+    if (this.runTotal > 0 && this.answeredCount === this.runTotal) this.finish();
     if (this.mode.kind === 'daily' && this.answeredCount === this.questionCount) {
       const marks = this.items.filter((i) => i.question).map((i) => this.answers[i.id] === i.question!.correctIndex);
       this.progress.completeDaily({ marks, categories: DAILY_PLAN });
@@ -80,7 +88,12 @@ export class GameSession {
   prepare(index: number) {
     if (this.isOver || this.mode.kind === 'daily') return;
     let added = false;
-    while (this.items.length - index < 4) { this.appendNext(); added = true; }
+    while (this.items.length - index < 4) {
+      const before = this.items.length;
+      this.appendNext();
+      if (this.items.length === before) break; // a continent run has no cards left to add
+      added = true;
+    }
     if (added) this.onChange();
   }
 
@@ -106,7 +119,15 @@ export class GameSession {
 
   private appendNext() {
     const m = this.mode;
-    if (m.kind === 'category') {
+    if (m.kind === 'outlines') {
+      if (this.runTotal > 0) {
+        const next = this.runQueue.shift();
+        if (next) this.append(outlineFrom(continentPool(m.scope), this.rng, next));
+      } else {
+        const pool = m.scope === 'micro' ? microPool : allOutlinePool;
+        this.append(this.fresh(() => outlineFrom(pool, this.rng)));
+      }
+    } else if (m.kind === 'category') {
       this.append(this.fresh(() => makeQuestion(m.category, this.rng)));
     } else if (m.kind === 'weakSpots') {
       if (!this.weakQueue.length) this.weakQueue = this.progress.weakCountries();

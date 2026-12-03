@@ -4,7 +4,8 @@ import { MAP_ASPECT, MapLegend, MasteryMap, masteryColor } from '../components/M
 import { Glass, Press, styles } from '../components/ui';
 import { countries, country, flagOf } from '../data';
 import { accuracy, useProgress } from '../engine/progress';
-import { allCategories, categoryInfo, colors } from '../theme';
+import { allCategories, categoryInfo, colors, continents } from '../theme';
+import { continentPool } from '../engine/questions';
 
 /** "You" tab: streaks, bests, the mastery map and accuracy per topic. */
 export function ProfileScreen() {
@@ -66,6 +67,24 @@ export function ProfileScreen() {
             </Text>
           </View>
         )}
+      </Glass>
+
+      <Glass style={{ padding: 16, gap: 12 }}>
+        <Text style={styles.headline}>Continent outline runs</Text>
+        {continents.map((c) => {
+          const total = continentPool(c.name).length;
+          const best = d.continentBest?.[c.name] ?? 0;
+          return (
+            <View key={c.name} style={{ gap: 6 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                <Text style={styles.body}>{c.emoji}  {c.name}</Text>
+                <Text style={styles.dim}>{best ? `Best ${best}/${total}` : '–'}</Text>
+              </View>
+              <View style={s.track}><View style={[s.fill, { width: `${Math.round((best / total) * 100)}%`,
+                backgroundColor: categoryInfo.outline.accent }]} /></View>
+            </View>
+          );
+        })}
       </Glass>
 
       <Glass style={{ padding: 16, gap: 12 }}>

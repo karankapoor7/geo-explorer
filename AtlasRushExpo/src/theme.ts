@@ -33,7 +33,20 @@ export type GameMode =
   | { kind: 'blitz' }
   | { kind: 'survival' }
   | { kind: 'weakSpots' }
-  | { kind: 'category'; category: Category };
+  | { kind: 'category'; category: Category }
+  | { kind: 'outlines'; scope: OutlineScope };
+
+/** How to play Outlines: every country, only microstates, or one continent from start to finish. */
+export type OutlineScope = 'all' | 'micro' | Continent;
+export type Continent = 'Africa' | 'Asia' | 'Europe' | 'North America' | 'South America' | 'Oceania';
+export const continents: { name: Continent; emoji: string }[] = [
+  { name: 'Europe', emoji: '🏰' }, { name: 'Asia', emoji: '🏯' }, { name: 'Africa', emoji: '🦁' },
+  { name: 'North America', emoji: '🗽' }, { name: 'South America', emoji: '🦜' }, { name: 'Oceania', emoji: '🏝️' },
+];
+
+export function scopeTitle(scope: OutlineScope): string {
+  return scope === 'all' ? 'All Outlines' : scope === 'micro' ? 'Microstates' : scope;
+}
 
 export function modeTitle(m: GameMode): string {
   switch (m.kind) {
@@ -43,6 +56,7 @@ export function modeTitle(m: GameMode): string {
     case 'survival': return 'Survival';
     case 'weakSpots': return 'Weak Spots';
     case 'category': return categoryInfo[m.category].title;
+    case 'outlines': return scopeTitle(m.scope);
   }
 }
 
@@ -54,8 +68,13 @@ export function modeEmoji(m: GameMode): string {
     case 'survival': return '❤️';
     case 'weakSpots': return '🎯';
     case 'category': return categoryInfo[m.category].emoji;
+    case 'outlines': return m.scope === 'micro' ? '🔍' : m.scope === 'all' ? '🗺️'
+      : continents.find((c) => c.name === m.scope)?.emoji ?? '🗺️';
   }
 }
+
+/** The topic a mode's cards belong to, if it has just one (sets the background colour). */
+export const isContinentRun = (m: GameMode) => m.kind === 'outlines' && m.scope !== 'all' && m.scope !== 'micro';
 
 export const BLITZ_SECONDS = 60;
 export const SURVIVAL_LIVES = 3;

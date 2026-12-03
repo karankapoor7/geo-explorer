@@ -67,11 +67,12 @@ export function FeedScreen({ mode, onClose }: { mode: GameMode; onClose: () => v
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.base }}>
-      <CategoryBackground category={current?.question?.category} />
+      <CategoryBackground category={current?.question?.category ?? (mode.kind === 'outlines' ? 'outline' : undefined)} />
       <View style={{ paddingTop: insets.top }}>
         <HUD session={session} onClose={onClose} />
       </View>
-      <View style={{ flex: 1, paddingBottom: insets.bottom }} onLayout={onLayout}>
+      {/* Measure the list's own box (no padding inside it), so each card is exactly one page tall. */}
+      <View style={{ flex: 1, marginBottom: insets.bottom }} onLayout={onLayout}>
         {page.height > 0 && (
           <FlatList
             ref={list}
@@ -79,9 +80,16 @@ export function FeedScreen({ mode, onClose }: { mode: GameMode; onClose: () => v
             keyExtractor={(it) => it.id}
             extraData={session.answeredCount + (session.isOver ? 1000 : 0)}
             pagingEnabled
+            snapToInterval={page.height}
+            snapToAlignment="start"
+            decelerationRate="fast"
+            disableIntervalMomentum
+            style={{ height: page.height }}
             scrollEnabled={canSwipe}
             showsVerticalScrollIndicator={false}
             onMomentumScrollEnd={onScrollEnd}
+            onScroll={onScrollEnd}
+            scrollEventThrottle={32}
             getItemLayout={(_, i) => ({ length: page.height, offset: page.height * i, index: i })}
             windowSize={3}
             initialNumToRender={2}
@@ -108,6 +116,8 @@ function HUD({ session, onClose }: { session: GameSession; onClose: () => void }
   } else if (m.kind === 'survival') {
     const hearts = Array.from({ length: SURVIVAL_LIVES }, (_, i) => (i < session.lives ? '❤️' : '🤍')).join('');
     trailing = <><Pill>{hearts}</Pill><Pill>{`✓ ${session.score}`}</Pill></>;
+  } else if (session.runTotal > 0) {
+    trailing = <Pill>{`✓ ${session.score} · ${Math.min(session.answeredCount + 1, session.runTotal)}/${session.runTotal}`}</Pill>;
   } else {
     trailing = <Pill>{`✓ ${session.score}/${session.answeredCount}`}</Pill>;
   }

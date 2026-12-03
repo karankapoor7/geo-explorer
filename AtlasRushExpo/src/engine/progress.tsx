@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Category, GameMode, categoryInfo } from '../theme';
+import { Category, GameMode, categoryInfo, isContinentRun } from '../theme';
 import { Question } from './questions';
 
 export type Stat = { seen: number; correct: number };
@@ -19,11 +19,13 @@ export type ProgressData = {
   bestBlitz: number;
   bestSurvival: number;
   bestCombo: number;
+  /** Best score per continent outline run, keyed by continent name. */
+  continentBest: Record<string, number>;
 };
 
 const empty = (): ProgressData => ({
   countries: {}, categories: {}, daily: {}, dailyStreak: 0, bestDailyStreak: 0,
-  lastDailyDay: null, bestBlitz: 0, bestSurvival: 0, bestCombo: 0,
+  lastDailyDay: null, bestBlitz: 0, bestSurvival: 0, bestCombo: 0, continentBest: {},
 });
 
 const KEY = 'atlasrush.progress.v1';
@@ -104,12 +106,18 @@ export class ProgressStore {
   submit(mode: GameMode, score: number): boolean {
     if (mode.kind === 'blitz' && score > this.data.bestBlitz) { this.data.bestBlitz = score; this.save(); return true; }
     if (mode.kind === 'survival' && score > this.data.bestSurvival) { this.data.bestSurvival = score; this.save(); return true; }
+    if (mode.kind === 'outlines' && isContinentRun(mode) && score > (this.data.continentBest[mode.scope] ?? 0)) {
+      this.data.continentBest[mode.scope] = score;
+      this.save();
+      return true;
+    }
     return false;
   }
 
   best(mode: GameMode): number | null {
     if (mode.kind === 'blitz') return this.data.bestBlitz;
     if (mode.kind === 'survival') return this.data.bestSurvival;
+    if (mode.kind === 'outlines' && isContinentRun(mode)) return this.data.continentBest[mode.scope] ?? 0;
     return null;
   }
 

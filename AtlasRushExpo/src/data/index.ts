@@ -17,6 +17,8 @@ export type Country = {
   lon: number;
   area: number;
   outlineQuiz: boolean;
+  /** Tiny countries with detailed outlines from Natural Earth 1:10m (see tools/add_microstates.py). */
+  micro?: boolean;
   /** Simplified polygons as [lon, lat] pairs, used for outline questions. */
   outline: number[][][];
   /** Coarser polygons for the mastery map. */

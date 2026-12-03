@@ -31,7 +31,8 @@ export function CountryShape({ countryID, size, accent }: { countryID: string; s
           <Stop offset="1" stopColor={accent} stopOpacity={0.9} />
         </LinearGradient>
       </Defs>
-      <Path d={d} fill="url(#fill)" fillRule="evenodd" />
+      {/* The stroke keeps tiny atolls (Tuvalu, Kiribati...) visible as dots */}
+      <Path d={d} fill="url(#fill)" fillRule="evenodd" stroke={accent} strokeWidth={2.5} strokeLinejoin="round" />
     </Svg>
   );
 }

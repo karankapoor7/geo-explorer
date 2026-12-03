@@ -9,7 +9,8 @@ export type Visual =
   | { kind: 'outline'; countryID: string }
   | { kind: 'bigEmoji'; emoji: string }
   | { kind: 'plate'; plate: Plate }
-  | { kind: 'clue'; emoji: string; title: string; subtitle?: string };
+  | { kind: 'clue'; emoji: string; title: string; subtitle?: string; photo?: string }
+  | { kind: 'banknote'; currency: string };
 
 export type AnswerOption = { id: string; label: string; emoji?: string };
 
@@ -56,7 +57,19 @@ export function categoriesFor(countryID: string): Category[] {
 
 // MARK: Builders
 
+/** Recognisable outlines, used in mixed feeds and the daily puzzle. */
 const outlinePool = countries.filter((c) => c.outlineQuiz);
+/** Every country with a usable outline (Vatican City is too small to draw as more than a speck). */
+export const allOutlinePool = countries.filter((c) => c.outlineQuiz || (c.micro && c.id !== 'VA'));
+export const microPool = countries.filter((c) => c.micro && c.id !== 'VA');
+export const continentPool = (continent: string) => countries.filter((c) => c.continent === continent && c.id !== 'VA');
+
+/** An outline question using `pool` for both the answer and the wrong answers. */
+export function outlineFrom(pool: Country[], rng: Rng, focus?: string): Question {
+  const answer = pick(pool, rng, focus);
+  return countryQuestion('outline', 'Name this country', { kind: 'outline', countryID: answer.id },
+    answer, countryOptions(answer, pool, rng), answer.fact);
+}
 
 function countryQuestion(
   category: Category, prompt: string, visual: Visual, answer: Country, options: Country[],
@@ -70,9 +83,7 @@ function countryQuestion(
 }
 
 function outlineQ(rng: Rng, focus?: string) {
-  const answer = pick(outlinePool, rng, focus);
-  return countryQuestion('outline', 'Name this country', { kind: 'outline', countryID: answer.id },
-    answer, countryOptions(answer, outlinePool, rng), answer.fact);
+  return outlineFrom(focus && !outlinePool.some((c) => c.id === focus) ? allOutlinePool : outlinePool, rng, focus);
 }
 
 function flagQ(rng: Rng, focus?: string) {
@@ -105,7 +116,7 @@ function capitalQ(rng: Rng, focus?: string) {
 function currencyQ(rng: Rng, focus?: string) {
   const pool = uniqueCurrencyCountries;
   const answer = pick(pool, rng, focus);
-  return countryQuestion('currency', 'Who pays with this?', { kind: 'clue', emoji: '💱', title: answer.currency },
+  return countryQuestion('currency', 'Who pays with this?', { kind: 'banknote', currency: answer.currency },
     answer, countryOptions(answer, pool, rng), `The ${answer.currency} is the currency of ${answer.name}. ${answer.fact}`);
 }
 
@@ -121,7 +132,7 @@ function clueQ(category: Category, items: ClueItem[], prompt: string, rng: Rng, 
   const focused = items.filter((i) => i.countryID === focus);
   const item = focused.length ? pickOne(rng, focused) : pickOne(rng, items);
   const answer = country(item.countryID)!;
-  return countryQuestion(category, prompt, { kind: 'clue', emoji: item.emoji, title: item.name, subtitle: item.clue },
+  return countryQuestion(category, prompt, { kind: 'clue', emoji: item.emoji, title: item.name, subtitle: item.clue, photo: item.name },
     answer, countryOptions(answer, countries, rng), item.fact);
 }
 
@@ -134,7 +145,7 @@ function cityQ(rng: Rng): Question {
   const names = shuffled(rng, [item.name, ...others.slice(0, 3).map((c) => c.name)]);
   return {
     id: newID(), category: 'city', prompt: 'Which city is this?',
-    visual: { kind: 'clue', emoji: item.emoji, title: 'Skyline clue', subtitle: item.clue },
+    visual: { kind: 'clue', emoji: item.emoji, title: 'Skyline clue', subtitle: item.clue, photo: item.name },
     options: names.map((n) => ({ id: n, label: n })),
     correctIndex: names.indexOf(item.name),
     fact: item.fact, countryID: item.countryID,
