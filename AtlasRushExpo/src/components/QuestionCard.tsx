@@ -1,5 +1,8 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Animated, Easing, Image, LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { cachedPhoto, photoFor } from '../data/photos';
+import { Banknote } from './Banknote';
 import { GameSession } from '../engine/session';
 import { AnswerOption, Question } from '../engine/questions';
 import { categoryInfo, colors } from '../theme';
@@ -32,16 +35,20 @@ export function QuestionCard({ question, session, width, height, onAnswer }: {
     onAnswer(i === question.correctIndex);
   };
 
-  // Shrink the picture once the fact panel appears, so everything fits.
-  const visualSize = Math.min(width - 40, height * (answered ? 0.22 : 0.34));
+  // The picture fills whatever room is left between the prompt and the answers.
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const onBox = (e: LayoutChangeEvent) => {
+    const { width: w, height: h } = e.nativeEvent.layout;
+    if (Math.abs(w - box.w) > 1 || Math.abs(h - box.h) > 1) setBox({ w, h });
+  };
 
   return (
-    <View style={{ width, height, paddingHorizontal: 20, paddingTop: 8, paddingBottom: 14, gap: 12 }}>
+    <View style={{ width, height, paddingHorizontal: 20, paddingTop: 8, paddingBottom: 10, gap: 10, overflow: 'hidden' }}>
       <CategoryChip category={question.category} />
-      <Text style={s.prompt}>{question.prompt}</Text>
+      <Text style={s.prompt} numberOfLines={1} adjustsFontSizeToFit>{question.prompt}</Text>
 
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-        <Visual question={question} size={visualSize} width={width - 48} accent={accent} />
+      <View style={{ flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center' }} onLayout={onBox}>
+        {box.h > 0 && <Visual question={question} w={box.w} h={box.h} accent={accent} />}
       </View>
 
       {answered && <FactPanel question={question} correct={chosen === question.correctIndex} />}
@@ -59,29 +66,69 @@ export function QuestionCard({ question, session, width, height, onAnswer }: {
   );
 }
 
-function Visual({ question, size, width, accent }: { question: Question; size: number; width: number; accent: string }) {
+function Visual({ question, w, h, accent }: { question: Question; w: number; h: number; accent: string }) {
   const v = question.visual;
   switch (v.kind) {
     case 'outline':
-      return <CountryShape countryID={v.countryID} size={size} accent={accent} />;
-    case 'bigEmoji':
-      return <Text style={{ fontSize: size * 0.62, lineHeight: size * 0.8 }}>{v.emoji}</Text>;
-    case 'plate':
-      return <PlateView plate={v.plate} width={Math.min(width, size * 2.4)} />;
-    case 'clue': {
-      const bubble = Math.min(150, size * 0.55);
-      return (
-        <View style={{ alignItems: 'center', gap: 10, paddingHorizontal: 8 }}>
-          <View style={{ width: bubble, height: bubble, borderRadius: bubble / 2, backgroundColor: accent + '2E',
-            borderWidth: 1, borderColor: accent + '66', alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ fontSize: bubble * 0.55, lineHeight: bubble * 0.7 }}>{v.emoji}</Text>
-          </View>
-          <Text numberOfLines={2} adjustsFontSizeToFit style={s.clueTitle}>{v.title}</Text>
-          {v.subtitle ? <Text numberOfLines={3} style={s.clueSub}>{v.subtitle}</Text> : null}
-        </View>
-      );
+      return <CountryShape countryID={v.countryID} size={Math.min(w, h) * 0.95} accent={accent} />;
+    case 'bigEmoji': {
+      const size = Math.min(w * 0.75, h * 0.9);
+      return <Text style={{ fontSize: size * 0.8, lineHeight: size }}>{v.emoji}</Text>;
     }
+    case 'plate':
+      return <PlateView plate={v.plate} width={Math.min(w - 8, h * 2.4)} />;
+    case 'banknote':
+      return <Banknote name={v.currency} width={Math.min(w, h * 1.9)} />;
+    case 'clue':
+      return v.photo ? <PhotoClue v={v} w={w} h={h} accent={accent} /> : <EmojiClue v={v} w={w} h={h} accent={accent} />;
   }
+}
+
+type ClueVisual = Extract<Question['visual'], { kind: 'clue' }>;
+
+function EmojiClue({ v, w, h, accent }: { v: ClueVisual; w: number; h: number; accent: string }) {
+  const bubble = Math.max(56, Math.min(150, h * 0.45, w * 0.5));
+  return (
+    <View style={{ alignItems: 'center', gap: 8, paddingHorizontal: 8 }}>
+      <View style={{ width: bubble, height: bubble, borderRadius: bubble / 2, backgroundColor: accent + '2E',
+        borderWidth: 1, borderColor: accent + '66', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: bubble * 0.55, lineHeight: bubble * 0.7 }}>{v.emoji}</Text>
+      </View>
+      <Text numberOfLines={2} adjustsFontSizeToFit style={s.clueTitle}>{v.title}</Text>
+      {v.subtitle ? <Text numberOfLines={3} style={s.clueSub}>{v.subtitle}</Text> : null}
+    </View>
+  );
+}
+
+/** A real photo with the clue written over it; shows the emoji version until (or unless) the photo loads. */
+function PhotoClue({ v, w, h, accent }: { v: ClueVisual; w: number; h: number; accent: string }) {
+  const [url, setUrl] = useState<string | null | undefined>(cachedPhoto(v.photo!));
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    let live = true;
+    if (url === undefined) photoFor(v.photo!).then((u) => { if (live) setUrl(u); });
+    return () => { live = false; };
+  }, [v.photo, url]);
+
+  if (!url) return <EmojiClue v={v} w={w} h={h} accent={accent} />;
+  const pw = Math.min(w, h * 1.45);
+  const ph = Math.min(h, pw / 1.25);
+  return (
+    <View style={{ width: pw, height: ph, borderRadius: 22, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.08)',
+      borderWidth: 1, borderColor: accent + '55' }}>
+      <Image source={{ uri: url }} style={StyleSheet.absoluteFill} resizeMode="cover" onLoad={() => setLoaded(true)}
+        onError={() => setUrl(null)} />
+      {!loaded && (
+        <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }]}>
+          <Text style={{ fontSize: 48 }}>{v.emoji}</Text>
+        </View>
+      )}
+      <LinearGradient colors={['transparent', 'rgba(0,0,0,0.82)']} style={s.photoShade}>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={s.photoTitle}>{v.title}</Text>
+        {v.subtitle ? <Text numberOfLines={2} style={s.photoSub}>{v.subtitle}</Text> : null}
+      </LinearGradient>
+    </View>
+  );
 }
 
 function OptionButton({ option, look, grid, onPress, disabled }: {
@@ -141,7 +188,7 @@ function SwipeHint({ visible, text }: { visible: boolean; text: string }) {
 }
 
 const s = StyleSheet.create({
-  prompt: { color: '#fff', fontSize: 28, fontWeight: '800' },
+  prompt: { color: '#fff', fontSize: 26, fontWeight: '800' },
   clueTitle: { color: '#fff', fontSize: 32, fontWeight: '900', textAlign: 'center' },
   clueSub: { color: 'rgba(255,255,255,0.78)', fontSize: 18, textAlign: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
@@ -155,4 +202,7 @@ const s = StyleSheet.create({
   factTitle: { color: '#fff', fontSize: 16, fontWeight: '800' },
   factBody: { color: 'rgba(255,255,255,0.86)', fontSize: 14, lineHeight: 19 },
   hint: { color: colors.dim, fontSize: 13, fontWeight: '700' },
+  photoShade: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 14, paddingTop: 36, paddingBottom: 12 },
+  photoTitle: { color: '#fff', fontSize: 24, fontWeight: '900' },
+  photoSub: { color: 'rgba(255,255,255,0.85)', fontSize: 14 },
 });

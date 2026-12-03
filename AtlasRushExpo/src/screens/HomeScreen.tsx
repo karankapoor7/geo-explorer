@@ -1,6 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import React from 'react';
+import React, { useState } from 'react';
 import { ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { OutlinePicker } from '../components/OutlinePicker';
 import { DailyGrid } from '../components/SummaryCard';
 import { Glass, Press, styles } from '../components/ui';
 import { flagOf } from '../data';
@@ -11,6 +12,7 @@ export function HomeScreen({ onPlay }: { onPlay: (m: GameMode) => void }) {
   const progress = useProgress();
   const done = progress.todaysResult;
   const weak = progress.weakCountries();
+  const [pickOutline, setPickOutline] = useState(false);
 
   return (
     <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24, gap: 16 }} showsVerticalScrollIndicator={false}>
@@ -51,7 +53,7 @@ export function HomeScreen({ onPlay }: { onPlay: (m: GameMode) => void }) {
           const info = categoryInfo[c];
           const stat = progress.data.categories[c];
           return (
-            <Press key={c} style={{ width: '47%', flexGrow: 1 }} onPress={() => onPlay({ kind: 'category', category: c })}>
+            <Press key={c} style={{ width: '47%', flexGrow: 1 }} onPress={() => (c === 'outline' ? setPickOutline(true) : onPlay({ kind: 'category', category: c }))}>
               <LinearGradient colors={info.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.tile}>
                 <Text style={{ fontSize: 22 }}>{info.emoji}</Text>
                 <Text style={styles.headline}>{info.title}</Text>
@@ -66,6 +68,7 @@ export function HomeScreen({ onPlay }: { onPlay: (m: GameMode) => void }) {
           );
         })}
       </View>
+      <OutlinePicker visible={pickOutline} progress={progress} onPick={onPlay} onClose={() => setPickOutline(false)} />
     </ScrollView>
   );
 }
