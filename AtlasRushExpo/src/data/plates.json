@@ -1,0 +1,353 @@
+[
+ {
+  "countryID": "FR",
+  "text": "AB-123-CD",
+  "left": {
+   "text": "F",
+   "euStars": true
+  },
+  "right": {
+   "text": "75",
+   "emoji": "⚜️"
+  },
+  "fact": "French plates stay with the car for life. The blue band on the right shows a region logo and a department number of the owner's choice."
+ },
+ {
+  "countryID": "DE",
+  "text": "B·MW 1234",
+  "left": {
+   "text": "D",
+   "euStars": true
+  },
+  "fact": "German plates start with a city or district code: B is Berlin, M is Munich, HH is Hamburg."
+ },
+ {
+  "countryID": "IT",
+  "text": "AB 123CD",
+  "left": {
+   "text": "I",
+   "euStars": true
+  },
+  "right": {
+   "text": "RM",
+   "emoji": "2024"
+  },
+  "fact": "Italian plates have a blue band on both sides. The right one can show the year and the province, like RM for Rome."
+ },
+ {
+  "countryID": "ES",
+  "text": "1234 BCD",
+  "left": {
+   "text": "E",
+   "euStars": true
+  },
+  "fact": "Spanish plates skip vowels entirely, so no plate can spell a word."
+ },
+ {
+  "countryID": "NL",
+  "text": "12-ABC-3",
+  "background": 16238080,
+  "left": {
+   "text": "NL",
+   "euStars": true
+  },
+  "fact": "Dutch plates are yellow on the front and back, and the letter-number pattern changes every few years."
+ },
+ {
+  "countryID": "GB",
+  "text": "AB12 CDE",
+  "background": 16238080,
+  "left": {
+   "color": 33853,
+   "text": "UK"
+  },
+  "fact": "UK plates are white at the front and yellow at the back. The two digits show when the car was registered."
+ },
+ {
+  "countryID": "BE",
+  "text": "1-ABC-123",
+  "foreground": 10885422,
+  "border": 10885422,
+  "left": {
+   "text": "B",
+   "euStars": true
+  },
+  "fact": "Belgian plates use red characters, and they belong to the driver, not the car."
+ },
+ {
+  "countryID": "PT",
+  "text": "AA-00-AA",
+  "left": {
+   "text": "P",
+   "euStars": true
+  },
+  "right": {
+   "color": 16040704,
+   "text": "24\n03",
+   "textColor": 1118481
+  },
+  "fact": "The yellow strip on Portuguese plates shows the year and month the car was first registered."
+ },
+ {
+  "countryID": "PL",
+  "text": "WA 12345",
+  "left": {
+   "text": "PL",
+   "euStars": true
+  },
+  "fact": "The first letter of a Polish plate shows the region: W is Masovia, home to Warsaw."
+ },
+ {
+  "countryID": "SE",
+  "text": "ABC 12A",
+  "left": {
+   "text": "S",
+   "euStars": true
+  },
+  "fact": "A Swedish plate follows the car for its whole life. Since 2019 the last character can be a letter."
+ },
+ {
+  "countryID": "NO",
+  "text": "EL 12345",
+  "left": {
+   "text": "N",
+   "emoji": "🇳🇴"
+  },
+  "fact": "Norwegian plates starting with EL, EK or EV belong to electric cars, which make up most new sales there."
+ },
+ {
+  "countryID": "CH",
+  "text": "ZH 123456",
+  "left": {
+   "color": 16777215,
+   "text": "",
+   "textColor": 1118481,
+   "emoji": "🇨🇭"
+  },
+  "fact": "Swiss plates start with the canton: ZH is Zurich, GE is Geneva, and the canton's coat of arms sits on the right."
+ },
+ {
+  "countryID": "AT",
+  "text": "W 12345 X",
+  "left": {
+   "text": "A",
+   "euStars": true
+  },
+  "edgeStripes": 13111342,
+  "fact": "Austrian plates have red stripes along the top and bottom, echoing the red-white-red flag."
+ },
+ {
+  "countryID": "DK",
+  "text": "AB 12 345",
+  "border": 13111342,
+  "left": {
+   "text": "DK",
+   "euStars": true
+  },
+  "fact": "Danish plates have a thin red border around the edge."
+ },
+ {
+  "countryID": "FI",
+  "text": "ABC-123",
+  "left": {
+   "text": "FIN",
+   "euStars": true
+  },
+  "fact": "Finland's code on the EU band is FIN, one of the few three-letter codes in the EU."
+ },
+ {
+  "countryID": "IE",
+  "text": "251-D-12345",
+  "left": {
+   "text": "IRL",
+   "euStars": true
+  },
+  "topText": "BAILE ÁTHA CLIATH",
+  "fact": "Irish plates start with the year (251 means early 2025), then the county: D is Dublin, written in Irish on top."
+ },
+ {
+  "countryID": "GR",
+  "text": "IKA-1234",
+  "left": {
+   "text": "GR",
+   "euStars": true
+  },
+  "fact": "Greek plates only use letters that look the same in the Greek and Latin alphabets."
+ },
+ {
+  "countryID": "CZ",
+  "text": "1A2 3456",
+  "left": {
+   "text": "CZ",
+   "euStars": true
+  },
+  "fact": "The second character on a Czech plate shows the region: A is Prague."
+ },
+ {
+  "countryID": "HU",
+  "text": "AA BB-123",
+  "left": {
+   "text": "H",
+   "euStars": true
+  },
+  "fact": "Hungary's EU code is H, from Hungaria. Its 2022 format has four letters and three numbers."
+ },
+ {
+  "countryID": "LU",
+  "text": "AB 1234",
+  "background": 16238080,
+  "left": {
+   "text": "L",
+   "euStars": true
+  },
+  "fact": "Luxembourg's plates are yellow, like its neighbour the Netherlands."
+ },
+ {
+  "countryID": "RU",
+  "text": "А123ВС",
+  "right": {
+   "color": 16777215,
+   "text": "77\nRUS",
+   "textColor": 1118481,
+   "emoji": "🇷🇺"
+  },
+  "fact": "The number on the right of a Russian plate is the region code: 77 is Moscow."
+ },
+ {
+  "countryID": "UA",
+  "text": "AA 1234 BB",
+  "left": {
+   "text": "UA",
+   "emoji": "🇺🇦"
+  },
+  "fact": "The first two letters on a Ukrainian plate show the region: AA is Kyiv."
+ },
+ {
+  "countryID": "TR",
+  "text": "34 ABC 123",
+  "left": {
+   "text": "TR"
+  },
+  "fact": "Turkish plates start with the province number: 34 is Istanbul and 06 is Ankara."
+ },
+ {
+  "countryID": "US",
+  "text": "8ABC123",
+  "foreground": 1780331,
+  "border": 10265519,
+  "topText": "California",
+  "topTextColor": 13111342,
+  "fact": "Every US state designs its own plates. California's has its name in red script over blue characters."
+ },
+ {
+  "countryID": "CA",
+  "text": "ABCD 123",
+  "foreground": 2046611,
+  "border": 2046611,
+  "topText": "ONTARIO",
+  "topTextColor": 2046611,
+  "bottomText": "YOURS TO DISCOVER",
+  "fact": "Each Canadian province has its own plates. Ontario's slogan 'Yours to Discover' has been on them since 1982."
+ },
+ {
+  "countryID": "BR",
+  "text": "ABC1D23",
+  "top": {
+   "text": "BRASIL",
+   "emoji": "🇧🇷"
+  },
+  "fact": "Brazil uses the shared Mercosur plate, with a blue band on top. Its format mixes letters and numbers: ABC1D23."
+ },
+ {
+  "countryID": "AR",
+  "text": "AB 123 CD",
+  "top": {
+   "text": "REPÚBLICA ARGENTINA",
+   "emoji": "🇦🇷"
+  },
+  "fact": "Argentina uses the Mercosur design too, but its format is two letters, three numbers, two letters."
+ },
+ {
+  "countryID": "JP",
+  "text": "さ 12-34",
+  "foreground": 1993530,
+  "border": 1993530,
+  "topText": "品川 300",
+  "topTextColor": 1993530,
+  "fact": "Japanese private cars have white plates with green text. Yellow plates mean tiny kei cars."
+ },
+ {
+  "countryID": "CN",
+  "text": "京A·12345",
+  "background": 671121,
+  "foreground": 16777215,
+  "border": 16777215,
+  "fact": "Chinese plates start with a character for the province: 京 is Beijing. Electric cars get green plates."
+ },
+ {
+  "countryID": "IN",
+  "text": "MH 12 AB 1234",
+  "left": {
+   "color": 16777215,
+   "text": "IND",
+   "textColor": 2046611
+  },
+  "fact": "Indian plates start with the state: MH is Maharashtra, DL is Delhi, KA is Karnataka."
+ },
+ {
+  "countryID": "AU",
+  "text": "ABC12D",
+  "background": 16238080,
+  "bottomText": "NSW",
+  "fact": "Each Australian state has its own plates. New South Wales is known for black on yellow."
+ },
+ {
+  "countryID": "ZA",
+  "text": "AB 12 CD GP",
+  "fact": "South African plates end with a province code: GP is Gauteng, home to Johannesburg."
+ },
+ {
+  "countryID": "AE",
+  "text": "A 12345",
+  "left": {
+   "color": 16777215,
+   "text": "DUBAI",
+   "textColor": 1118481
+  },
+  "fact": "Very short Dubai plate numbers are status symbols. One sold for about 55 million dirhams in 2023."
+ },
+ {
+  "countryID": "IL",
+  "text": "123-45-678",
+  "background": 16238080,
+  "left": {
+   "text": "IL",
+   "emoji": "🇮🇱"
+  },
+  "fact": "Israeli plates are yellow and use only numbers."
+ },
+ {
+  "countryID": "SG",
+  "text": "SBA 1234 A",
+  "background": 1118481,
+  "foreground": 16777215,
+  "border": 5592405,
+  "fact": "The last letter on a Singapore plate is a check letter calculated from the rest of the plate."
+ },
+ {
+  "countryID": "KR",
+  "text": "12가 3456",
+  "fact": "South Korean plates include a Hangul syllable between the numbers."
+ },
+ {
+  "countryID": "TH",
+  "text": "1กข 1234",
+  "bottomText": "กรุงเทพมหานคร",
+  "fact": "Thai plates show the province in Thai script along the bottom. This one says Bangkok."
+ },
+ {
+  "countryID": "ID",
+  "text": "B 1234 ABC",
+  "fact": "Indonesian plates start with a region letter: B is Jakarta. They switched from black to white plates in 2022."
+ }
+]
